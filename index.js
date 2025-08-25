@@ -1,11 +1,7 @@
 const express = require('express')
-const app = express()
-const PORT = 3000
+const router = express.Router()
 
-const n1 = 15
-const n2 = 8
-
-app.get('/', (req, res) => {
+router.get('/', (req, res) => {
 
   res.send(`
       <h1>Bienvenido a la Calculadora</h1>
@@ -19,44 +15,45 @@ app.get('/', (req, res) => {
         <li><p>/4 = Division</p> </li>
       </ul>
       <h2>coloca cualquier opcion en la URL<h2/>
+      <h2>Para ingresar los numeros coloca/#/#
 `
   )
 })
 
-app.get('/1', (req, res) => {
+router.get('/1/:n1/:n2', (req, res) => {
+  const n1 = Number(req.params.n1)
+  const n2 = Number(req.params.n2)
   const sum = n1 + n2
-
   res.send({
     "suma": sum,
     })
 })
 
-app.get('/2', (req, res) => {
+router.get('/2/:n1/:n2', (req, res) => {
+  const n1 = Number(req.params.n1)
+  const n2 = Number(req.params.n2)
   const rest = n1 - n2
-
   res.send({
     "resta": rest,
     })
 })
-
-app.get('/3', (req, res) => {
+  
+router.get('/3/:n1/:n2', (req, res) => {
+  const n1 = Number(req.params.n1)
+  const n2 = Number(req.params.n2)
   const mul = n1 * n2
-
   res.send({
     "multiplicación": mul,
     })
 })
 
-app.get('/4', (req, res) => {
+router.get('/4/:n1/:n2', (req, res) => {
+  const n1 = Number(req.params.n1)
+  const n2 = Number(req.params.n2)
   const div = n1 / n2
-
   res.send({
     "division": div,
     })
 })
 
-
-
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-})
+module.exports = router
